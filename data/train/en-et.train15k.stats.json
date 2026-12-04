@@ -1,0 +1,217 @@
+{
+  "seed": 42,
+  "min_en_words": 7,
+  "word_count": "whitespace tokens",
+  "total": {
+    "pairs": 15000,
+    "en_words": 231532,
+    "et_words": 168761,
+    "total_words": 400293,
+    "mean_en_words": 15.44,
+    "mean_et_words": 11.25
+  },
+  "by_corpus": {
+    "opensubtitles": {
+      "pairs": 7500,
+      "en_words": 82068,
+      "et_words": 60308,
+      "total_words": 142376,
+      "mean_en_words": 10.94,
+      "mean_et_words": 8.04
+    },
+    "synestparallel": {
+      "pairs": 7500,
+      "en_words": 149464,
+      "et_words": 108453,
+      "total_words": 257917,
+      "mean_en_words": 19.93,
+      "mean_et_words": 14.46
+    }
+  },
+  "by_subset": {
+    "Balanced_Corpus": {
+      "pairs": 682,
+      "en_words": 14199,
+      "et_words": 10064,
+      "total_words": 24263,
+      "mean_en_words": 20.82,
+      "mean_et_words": 14.76
+    },
+    "DOAJ": {
+      "pairs": 682,
+      "en_words": 16385,
+      "et_words": 12343,
+      "total_words": 28728,
+      "mean_en_words": 24.02,
+      "mean_et_words": 18.1
+    },
+    "Feeds": {
+      "pairs": 682,
+      "en_words": 14388,
+      "et_words": 10188,
+      "total_words": 24576,
+      "mean_en_words": 21.1,
+      "mean_et_words": 14.94
+    },
+    "Fiction": {
+      "pairs": 682,
+      "en_words": 11416,
+      "et_words": 8969,
+      "total_words": 20385,
+      "mean_en_words": 16.74,
+      "mean_et_words": 13.15
+    },
+    "Reference_Corpus": {
+      "pairs": 682,
+      "en_words": 14256,
+      "et_words": 9882,
+      "total_words": 24138,
+      "mean_en_words": 20.9,
+      "mean_et_words": 14.49
+    },
+    "Web_2013": {
+      "pairs": 682,
+      "en_words": 13431,
+      "et_words": 9757,
+      "total_words": 23188,
+      "mean_en_words": 19.69,
+      "mean_et_words": 14.31
+    },
+    "Web_2017": {
+      "pairs": 682,
+      "en_words": 14239,
+      "et_words": 10124,
+      "total_words": 24363,
+      "mean_en_words": 20.88,
+      "mean_et_words": 14.84
+    },
+    "Web_2019": {
+      "pairs": 682,
+      "en_words": 13127,
+      "et_words": 9590,
+      "total_words": 22717,
+      "mean_en_words": 19.25,
+      "mean_et_words": 14.06
+    },
+    "Web_2021": {
+      "pairs": 682,
+      "en_words": 13452,
+      "et_words": 9686,
+      "total_words": 23138,
+      "mean_en_words": 19.72,
+      "mean_et_words": 14.2
+    },
+    "Wikipedia_2021": {
+      "pairs": 681,
+      "en_words": 12801,
+      "et_words": 9069,
+      "total_words": 21870,
+      "mean_en_words": 18.8,
+      "mean_et_words": 13.32
+    },
+    "Wikipedia_Talk_2017": {
+      "pairs": 681,
+      "en_words": 11770,
+      "et_words": 8781,
+      "total_words": 20551,
+      "mean_en_words": 17.28,
+      "mean_et_words": 12.89
+    }
+  },
+  "sources": {
+    "opensubtitles": {
+      "url": "https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/moses/en-et.txt.zip",
+      "source_lines": 12486898,
+      "dropped": {
+        "en_under_7_words": 13023,
+        "in_test_set": 78,
+        "duplicate": 1
+      }
+    },
+    "synestparallel": {
+      "repo": "tartuNLP/SynEstParallel",
+      "revision": "4c12373ac6677a5a67de312d34f8d9ed1c2e307d",
+      "subsets": {
+        "Balanced_Corpus": {
+          "source_lines": 695834,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 99
+          }
+        },
+        "DOAJ": {
+          "source_lines": 489315,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 171
+          }
+        },
+        "Feeds": {
+          "source_lines": 13392532,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 53
+          }
+        },
+        "Fiction": {
+          "source_lines": 1437115,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 259,
+            "in_test_set": 1
+          }
+        },
+        "Reference_Corpus": {
+          "source_lines": 12368428,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 82
+          }
+        },
+        "Web_2013": {
+          "source_lines": 18950149,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 158
+          }
+        },
+        "Web_2017": {
+          "source_lines": 39533753,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 123
+          }
+        },
+        "Web_2019": {
+          "source_lines": 38697959,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 133
+          }
+        },
+        "Web_2021": {
+          "source_lines": 56439299,
+          "taken": 682,
+          "dropped": {
+            "en_under_7_words": 165,
+            "in_test_set": 1
+          }
+        },
+        "Wikipedia_2021": {
+          "source_lines": 612490,
+          "taken": 681,
+          "dropped": {
+            "en_under_7_words": 39
+          }
+        },
+        "Wikipedia_Talk_2017": {
+          "source_lines": 412570,
+          "taken": 681,
+          "dropped": {
+            "en_under_7_words": 143
+          }
+        }
+      }
+    }
+  }
+}

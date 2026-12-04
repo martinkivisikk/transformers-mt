@@ -1,0 +1,25 @@
+[project]
+name = "mt-eval-et-scoring"
+version = "0.1.0"
+description = "Neural MT metrics (COMET) - separate env because unbabel-comet pins transformers<5 and numpy<2"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch==2.14.1",
+    "triton-rocm",
+    "unbabel-comet>=2.2.7",
+    "sacrebleu>=2.4",
+    "pandas",
+    "setuptools<81",  # torchmetrics 0.10 (pinned by COMET) imports pkg_resources
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-rocm" }
+triton-rocm = { index = "pytorch-rocm" }
+
+[[tool.uv.index]]
+name = "pytorch-rocm"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true

@@ -1,0 +1,28 @@
+[project]
+name = "mt-eval-et"
+version = "0.1.0"
+description = "English->Estonian MT evaluation of Tower-Plus-2B and Gemma-4-E2B on WMT24++ and WMT25"
+requires-python = ">=3.12,<3.13"
+# Generation env. COMET pins transformers<5 / numpy<2, so neural scoring lives in ./scoring (own venv).
+dependencies = [
+    "torch==2.14.1",
+    "triton-rocm",
+    "transformers>=5.5",
+    "accelerate",
+    "datasets",
+    "sacrebleu>=2.4",
+    "pandas",
+    "tqdm",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-rocm" }
+triton-rocm = { index = "pytorch-rocm" }
+
+[[tool.uv.index]]
+name = "pytorch-rocm"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true
