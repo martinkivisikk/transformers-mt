@@ -1,0 +1,6 @@
+{
+  "BLEU": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+  "chrFpp": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+  "xcomet_xl": "Unbabel/XCOMET-XL@6a123c5e8e6dccab25e5fcffa3c8b417abadb462",
+  "xcomet_unit": "whole segment (WMT25: paragraph chunk)"
+}
