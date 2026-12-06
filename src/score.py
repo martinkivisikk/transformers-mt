@@ -7,10 +7,15 @@ Runs in the scoring env (COMET needs transformers<5):
 
 Reported numbers: fp32 XCOMET-XL on the HPC (scripts/hpc/score.sbatch).
 
-XCOMET-XL is computed on whole WMT25 chunks. Known limit (state it in the report): COMET concatenates
-mt+src+ref and cuts the sequence at 512 XLM-R tokens, which about half of the 190 WMT25 en-et chunks exceed,
-so the end of the reference is cut off. Per-paragraph scoring was tested against the WMT25 human ESA scores
-and agreed less with them (segment-level Spearman 0.30 vs 0.36, system-level 0.46 vs 0.61), so it is not used.
+XCOMET-XL is computed on whole WMT25 chunks. Known limit (state it in the report): XCOMET encodes three
+inputs, mt+src, mt+ref and mt+src+ref (weights 0.12/0.33/0.33 on the regression scores; the error spans, weight
+0.22, use all three), each cut at 512 XLM-R tokens, and each text is also cut at 510 tokens on its own.
+On the 190 WMT25 en-et chunks the three-way input is cut in about half (38-57% depending on the system), mostly
+in the reference, which can drop out entirely when mt+src already fill 512 tokens. The two-way inputs are cut far
+less often (5-7% for the reference and the best WMT25 systems, up to 26% for our wordiest outputs), so longer
+outputs lose somewhat more context. An mt over 510 tokens loses its end; on WMT25 these are all repetition loops
+(cut_off) and score ~0.15 regardless. Per-paragraph scoring was tested against the WMT25 human ESA scores and
+agreed less with them (segment-level Spearman 0.30 vs 0.36, system-level 0.46 vs 0.61), so it is not used.
 
 cut_off = % of segments where generation hit the max_new_tokens limit (translate.py's `hit_max`), almost always a
 repetition loop; empty for the WMT25 participant systems. Language checks and significance tests: src/analyze.py.
