@@ -1,0 +1,41 @@
+[project]
+name = "transformers-mt"
+version = "0.1.0"
+description = "English->Estonian MT with ~2B LLMs: shared baseline evaluation and LoRA fine-tuning (MTAT.06.055 team project)"
+requires-python = ">=3.12,<3.13"
+# Generation + fine-tuning env. COMET pins transformers<5 / numpy<2, so scoring has its own env (envs/scoring).
+# Choose the torch build with an extra:  uv sync --extra cuda   (HPC, NVIDIA)   |   uv sync --extra rocm   (AMD)
+dependencies = [
+    "torch==2.14.1",  # build chosen by the cuda/rocm extra
+    "transformers==5.24.1",
+    "peft==0.22.0",
+    "accelerate==1.16.0",
+    "sacrebleu==2.6.0",
+    "pandas",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+cuda = ["torch==2.14.1"]
+rocm = ["torch==2.14.1", "triton-rocm"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux'"]
+conflicts = [[{ extra = "cuda" }, { extra = "rocm" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", extra = "cuda" },
+    { index = "pytorch-rocm", extra = "rocm" },
+]
+triton-rocm = [{ index = "pytorch-rocm", extra = "rocm" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"  # CUDA 13: A100 / H200 / B200 on Rocket (not V100)
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-rocm"
+url = "https://download.pytorch.org/whl/rocm7.2"
+explicit = true

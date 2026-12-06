@@ -1,0 +1,747 @@
+% TRANSFORMERS (MTAT.06.055) -- ONE-FILE PROJECT REPORT TEMPLATE
+% Compile this file with pdfLaTeX (twice to resolve citations).
+% No separate .sty or .bib file is needed.
+%
+% 1. Choose milestone or final report below.
+% 2. Replace the title, authors, and [Write ...] placeholders.
+% 3. Read the blue guidance and the assignment guide at the end.
+% 4. Before submitting, set \showguidancefalse and check the page limit.
+%    Hiding guidance does NOT remove unfilled placeholders.
+% 5. Add author--year \bibitem entries inside \projectreferences below,
+%    alphabetically by first author's surname. The example hides automatically.
+%    Use \citep{key} for (Author, Year), or \citet{key} for Author (Year).
+%
+\documentclass[10pt]{article}
+
+\newif\ifmilestone
+\milestonetrue                 % Use \milestonetrue for the milestone.
+\newif\ifshowguidance
+\showguidancetrue               % Use \showguidancefalse before submission.
+\newif\ifincludeappendix
+\includeappendixfalse          % Optional FINAL-report appendix only.
+
+\title{Title of your project\\[1em]
+  {\small\normalfont MTAT.06.055 Transformers Project ---
+  \ifmilestone Milestone Report\else Final Report\fi}}
+  
+\author{First Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\\And
+  Second Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\\And
+  Third Author \\
+  Affiliation / Address line 1 \\
+  Affiliation / Address line 2 \\
+  Affiliation / Address line 3 \\
+  \texttt{email@domain} \\
+}
+
+
+
+% BEGIN EMBEDDED COURSE STYLE -- no external style file required.
+\makeatletter
+% Adapted from the supplied neurips_2019.sty for named course reports.
+% fonts
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{phv}
+
+% Course footer and bibliography support.
+\newcommand{\@noticestring}{UT MTAT.06.055 Transformers}
+\RequirePackage{natbib}
+
+% set page geometry
+\usepackage[verbose=true,letterpaper]{geometry}
+\AtBeginDocument{
+  \newgeometry{
+    textheight=9in,
+    textwidth=5.5in,
+    top=1in,
+    headheight=12pt,
+    headsep=25pt,
+    footskip=30pt
+  }
+  \@ifpackageloaded{fullpage}
+    {\PackageWarning{neurips_2019}{fullpage package not allowed! Overwriting formatting.}}
+    {}
+}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\flushbottom
+\sloppy
+
+% font sizes with reduced leading
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt\@xipt
+  \abovedisplayskip      7\p@ \@plus 2\p@ \@minus 5\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 4\p@ \@plus 3\p@ \@minus 3\p@
+}
+\normalsize
+\renewcommand{\small}{%
+  \@setfontsize\small\@ixpt\@xpt
+  \abovedisplayskip      6\p@ \@plus 1.5\p@ \@minus 4\p@
+  \abovedisplayshortskip \z@  \@plus 2\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 3\p@ \@plus 2\p@   \@minus 2\p@
+}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@ixpt\@xpt}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt\@viiipt}
+\renewcommand{\tiny}{\@setfontsize\tiny\@vipt\@viipt}
+\renewcommand{\large}{\@setfontsize\large\@xiipt{14}}
+\renewcommand{\Large}{\@setfontsize\Large\@xivpt{16}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE\@xviipt{20}}
+\renewcommand{\huge}{\@setfontsize\huge\@xxpt{23}}
+\renewcommand{\Huge}{\@setfontsize\Huge\@xxvpt{28}}
+
+% sections with less space
+\providecommand{\section}{}
+\renewcommand{\section}{%
+  \@startsection{section}{1}{\z@}%
+                {-2.0ex \@plus -0.5ex \@minus -0.2ex}%
+                { 1.5ex \@plus  0.3ex \@minus  0.2ex}%
+                {\large\bf\raggedright}%
+}
+\providecommand{\subsection}{}
+\renewcommand{\subsection}{%
+  \@startsection{subsection}{2}{\z@}%
+                {-1.8ex \@plus -0.5ex \@minus -0.2ex}%
+                { 0.8ex \@plus  0.2ex}%
+                {\normalsize\bf\raggedright}%
+}
+\providecommand{\subsubsection}{}
+\renewcommand{\subsubsection}{%
+  \@startsection{subsubsection}{3}{\z@}%
+                {-1.5ex \@plus -0.5ex \@minus -0.2ex}%
+                { 0.5ex \@plus  0.2ex}%
+                {\normalsize\bf\raggedright}%
+}
+\providecommand{\paragraph}{}
+\renewcommand{\paragraph}{%
+  \@startsection{paragraph}{4}{\z@}%
+                {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+                {-1em}%
+                {\normalsize\bf}%
+}
+\providecommand{\subparagraph}{}
+\renewcommand{\subparagraph}{%
+  \@startsection{subparagraph}{5}{\z@}%
+                {1.5ex \@plus 0.5ex \@minus 0.2ex}%
+                {-1em}%
+                {\normalsize\bf}%
+}
+\providecommand{\subsubsubsection}{}
+\renewcommand{\subsubsubsection}{%
+  \vskip5pt{\noindent\normalsize\rm\raggedright}%
+}
+
+% float placement
+\renewcommand{\topfraction      }{0.85}
+\renewcommand{\bottomfraction   }{0.4}
+\renewcommand{\textfraction     }{0.1}
+\renewcommand{\floatpagefraction}{0.7}
+
+\newlength{\@neuripsabovecaptionskip}\setlength{\@neuripsabovecaptionskip}{7\p@}
+\newlength{\@neuripsbelowcaptionskip}\setlength{\@neuripsbelowcaptionskip}{\z@}
+
+\setlength{\abovecaptionskip}{\@neuripsabovecaptionskip}
+\setlength{\belowcaptionskip}{\@neuripsbelowcaptionskip}
+
+% swap above/belowcaptionskip lengths for tables
+\renewenvironment{table}
+  {\setlength{\abovecaptionskip}{\@neuripsbelowcaptionskip}%
+   \setlength{\belowcaptionskip}{\@neuripsabovecaptionskip}%
+   \@float{table}}
+  {\end@float}
+
+% footnote formatting
+\setlength{\footnotesep }{6.65\p@}
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\renewcommand{\footnoterule}{\kern-3\p@ \hrule width 12pc \kern 2.6\p@}
+\setcounter{footnote}{0}
+
+% paragraph formatting
+\setlength{\parindent}{\z@}
+\setlength{\parskip  }{5.5\p@}
+
+% list formatting
+\setlength{\topsep       }{4\p@ \@plus 1\p@   \@minus 2\p@}
+\setlength{\partopsep    }{1\p@ \@plus 0.5\p@ \@minus 0.5\p@}
+\setlength{\itemsep      }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\parsep       }{2\p@ \@plus 1\p@   \@minus 0.5\p@}
+\setlength{\leftmargin   }{3pc}
+\setlength{\leftmargini  }{\leftmargin}
+\setlength{\leftmarginii }{2em}
+\setlength{\leftmarginiii}{1.5em}
+\setlength{\leftmarginiv }{1.0em}
+\setlength{\leftmarginv  }{0.5em}
+\def\@listi  {\leftmargin\leftmargini}
+\def\@listii {\leftmargin\leftmarginii
+              \labelwidth\leftmarginii
+              \advance\labelwidth-\labelsep
+              \topsep  2\p@ \@plus 1\p@    \@minus 0.5\p@
+              \parsep  1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \itemsep \parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+              \labelwidth\leftmarginiii
+              \advance\labelwidth-\labelsep
+              \topsep    1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+              \parsep    \z@
+              \partopsep 0.5\p@ \@plus 0\p@ \@minus 0.5\p@
+              \itemsep \topsep}
+\def\@listiv {\leftmargin\leftmarginiv
+              \labelwidth\leftmarginiv
+              \advance\labelwidth-\labelsep}
+\def\@listv  {\leftmargin\leftmarginv
+              \labelwidth\leftmarginv
+              \advance\labelwidth-\labelsep}
+\def\@listvi {\leftmargin\leftmarginvi
+              \labelwidth\leftmarginvi
+              \advance\labelwidth-\labelsep}
+
+% create title
+\providecommand{\maketitle}{}
+\renewcommand{\maketitle}{%
+  \par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}
+    % for perfect author name centering
+    \renewcommand{\@makefnmark}{\hbox to \z@{$^{\@thefnmark}$\hss}}
+    % The footnote-mark was overlapping the footnote-text,
+    % added the following to fix this problem               (MK)
+    \long\def\@makefntext##1{%
+      \parindent 1em\noindent
+      \hbox to 1.8em{\hss $\m@th ^{\@thefnmark}$}##1
+    }
+    \thispagestyle{empty}
+    \@maketitle
+    \@thanks
+    \@notice
+  \endgroup
+  \let\maketitle\relax
+  \let\thanks\relax
+}
+
+% Project title and named team members; \And and \AND separate authors.
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth
+    \linewidth\hsize
+    \vskip 0.1in
+    \centering
+    {\LARGE\bfseries \@title\par}
+    \def\And{%
+      \end{tabular}\hfil\linebreak[0]\hfil%
+      \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
+    }
+    \def\AND{%
+      \end{tabular}\hfil\linebreak[4]\hfil%
+      \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\ignorespaces%
+    }
+    \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\@author\end{tabular}%
+    \vskip 0.3in \@minus 0.1in
+  }
+}
+
+% First-page footer using a page style rather than a custom float.
+\newcommand{\ps@coursefirst}{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{{\footnotesize\@noticestring}\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\newcommand{\@notice}{%
+  \enlargethispage{2\baselineskip}%
+  \thispagestyle{coursefirst}%
+}
+
+% abstract styling
+\renewenvironment{abstract}%
+{%
+  \vskip 0.075in%
+  \centerline%
+  {\large\bf Abstract}%
+  \vspace{0.5ex}%
+  \begin{quote}%
+}
+{
+  \par%
+  \end{quote}%
+  \vskip 1ex%
+}
+
+
+
+\makeatother
+% END EMBEDDED COURSE STYLE
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsfonts,booktabs,graphicx,microtype,xcolor}
+\usepackage{enumitem}
+\usepackage{tikz} % Self-contained example diagrams and plots.
+\usepackage[hidelinks]{hyperref}
+\definecolor{guidanceblue}{RGB}{30,73,117}
+\newcommand{\guidance}[1]{\ifshowguidance
+  \par\begingroup\color{guidanceblue}\small #1\par\endgroup\fi}
+\setlist[itemize]{noitemsep,topsep=3pt}
+% ACL-style author--year citations; bibliography entries are maintained below.
+% Citation commands follow https://github.com/acl-org/acl-style-files.
+\setcitestyle{authoryear,round,semicolon,aysep={,},yysep={,}}
+\renewcommand{\cite}{\citep}
+\setlength{\bibhang}{1em}
+
+\begin{document}
+\maketitle
+
+\guidance{\textbf{Using this template.} Replace the placeholders with your
+own text. The blue guidance disappears when you set
+\texttt{\string\showguidancefalse} near the top of this file. A complete
+assignment guide follows the references; it also disappears with that setting.
+Set \texttt{\string\milestonetrue} for the milestone or
+\texttt{\string\milestonefalse} for the final report. This automatically shows
+the sections appropriate to that stage.
+Teams must have \textbf{three members}. Both reports must include the project
+title, all three team members' names, and
+their university email addresses in the title and author block.
+\ifmilestone
+Submit one PDF per team using this template. Maximum: \textbf{two pages of
+written content}, excluding figures and references. All sections shown in
+milestone mode are required. The abstract should be a few sentences.
+\else
+Submit one final report per team. Length: \textbf{8--10 pages}, excluding
+references and optional appendices. The abstract must be \textbf{under 300 words}.
+The abstract, introduction, related work,
+conclusion, and references are required. Other sections may be adapted, merged,
+or reordered to suit the project; retain the relevant experimental and analysis
+content. Include a Team Contributions section.
+\fi}
+
+\ifmilestone
+\guidance{\textbf{Optional key information.} If applicable, state that the
+project is shared with another course, name any external mentor, and list any
+collaborators not enrolled in this course. Add this information below the author
+block, before the abstract.}
+\fi
+
+\begin{abstract}
+\guidance{\ifmilestone
+In a few sentences, explain the problem and why it matters, state your goals,
+and summarize your current progress or preliminary findings. Clearly distinguish
+work you have completed from work you plan to do.
+\else
+In fewer than 300 words, explain the problem and why it matters, describe the
+task and its context, summarize your approach, and highlight your main findings.
+\fi}
+[Write your abstract here.]
+\end{abstract}
+
+\ifmilestone\else
+\section{Introduction}
+\guidance{\textbf{Final report only.} Introduce the problem and explain why
+it is interesting, important, or practically relevant. Provide the background
+needed to understand the task, outline your approach, and summarize your main
+results. Develop the motivation in more detail than in the abstract, cite
+relevant work, and clearly define the scope of your project.}
+[Write your introduction here.]
+\fi
+
+\section{Related Work}
+\guidance{Discuss prior work relevant to your project, such as methods that
+inspired your approach, standard baselines, or similar applications. Explain
+how this work relates to your project and informs your choices; detailed
+technical descriptions can be left to the Approach section. For projects that
+apply existing methods, briefly compare the available approaches and explain
+why you chose your methods and baselines. Cite the work you discuss.}
+[Write your related work here.]
+
+\section{Approach}
+\guidance{Describe how you address the problem, including the model or system
+architecture, algorithms, or analysis methods relevant to your project. Use
+equations or figures when they help explain the approach. Describe your baselines
+and explain why they are appropriate. Give enough detail for a fellow student
+to understand them; for standard methods, a brief description and a reference
+may be sufficient. Your method does not have to be novel: applying or adapting
+existing methods is acceptable. Clearly identify what you developed or
+implemented yourself and what you reused or adapted. Cite existing methods
+and provide references or links for external code. Use consistent terminology
+and notation throughout the report.
+\ifmilestone Draft figures are acceptable at this stage.\fi}
+[Write your approach here.]
+
+\section{Experiments}
+\guidance{\ifmilestone Describe your experimental setup and preliminary results.
+\else Describe your experimental setup and results. For projects focused on
+analysis or interpretability, organize the experiments around the questions
+you investigate and explain how the results inform your conclusions.
+\fi}
+
+\subsection{Data}
+\guidance{Describe each dataset you use and cite its source. Explain the task
+you perform with each dataset, specifying the form of the inputs and expected
+outputs. Be especially precise if you defined the task yourself.}
+[Describe your data and task here.]
+
+\subsection{Evaluation Method}
+\guidance{Explain how you evaluate your approach, including the metrics you
+use and any details needed to interpret them. If you introduce a custom metric,
+define it clearly and explain what it measures and why it is appropriate for
+the task.}
+[Describe your evaluation here.]
+
+\subsection{Experimental Details}
+\guidance{Report the technical details needed to understand how you ran your
+experiments. As relevant to your project, include model configurations,
+hyperparameters (such as learning rate and batch size), training procedures
+(such as the number of epochs and early stopping criteria), training time,
+and implementation or hardware details. Keep this description concise and
+factual, and avoid repeating the architectural description from Approach.}
+[Describe your experimental setup here.]
+
+\subsection{Results}
+\guidance{Present your quantitative results in tables or plots, comparing
+your approaches with one another and with relevant baselines. Explain what the
+results show, whether they match your expectations, and what they suggest about
+your approach. Discuss possible reasons for unexpected results.
+\ifmilestone Report the results you have obtained so far and explain how they
+inform your next steps. Training curves may help illustrate convergence or
+training behavior. Early error analysis and qualitative examples are encouraged
+but optional; include them here if useful. A separate Analysis section is not
+needed for the milestone.\fi}
+[Present and discuss your results here.]
+
+\ifmilestone
+\section{Future Work}
+\guidance{\textbf{Milestone only.} Describe the work you plan to complete
+during the remainder of the project and explain why it is needed. Relate your
+plans to your progress and results so far. You may also describe additional
+goals to pursue if time permits.}
+[Write your remaining work plan here.]
+\else
+\section{Analysis}
+\guidance{\textbf{Final report only.} Go beyond reporting aggregate metrics:
+include qualitative evaluation and analyze how your system behaves, when it
+succeeds, and when it fails. Depending on your project, use selected examples,
+error analysis, performance on subsets of the data, ablation studies,
+comparisons of model behavior, or interpretability analyses and visualizations.
+Explain what these observations reveal about your approach and its limitations.}
+[Write your analysis here.]
+
+\section{Conclusion}
+\guidance{\textbf{Final report only.} Summarize your main findings and what
+you learned. Highlight the project's achievements and main limitations. You
+may also suggest directions for future work; the final report does not need a
+separate Future Work section.}
+[Write your conclusion here.]
+
+\section*{Team Contributions}
+\guidance{\textbf{Final report only.} Write 1--2 sentences for each of the
+three team members describing their contributions to the project.}
+[First team member: describe their contributions.]
+
+[Second team member: describe their contributions.]
+
+[Third team member: describe their contributions.]
+\fi
+
+% Optional code link: replace the example URL and uncomment when applicable.
+% \paragraph{Code availability.}
+% \url{https://github.com/your-team/your-project}
+
+\guidance{\textbf{References are required.} Cite all prior work, datasets,
+methods, and external codebases that you rely on. Use ACL-style author--year
+citations: \texttt{\string\citep\{rajpurkar2018know\}} produces
+\citep{rajpurkar2018know}, while
+\texttt{\string\citet\{rajpurkar2018know\}} produces
+\citet{rajpurkar2018know}. The command \texttt{\string\cite} also gives a
+parenthetical citation.
+
+Keep the reference list unnumbered and arrange entries alphabetically by the
+first author's surname. Include the authors' full names, year, title, publication details,
+and a DOI link where available. Follow the example below. Each
+\texttt{\string\bibitem} needs an author--year label in square brackets;
+provide the appropriate author names and year in both the label and entry text.
+Distinguish works with the same authors and year using suffixes such as 2025a
+and 2025b in both places.
+
+To keep this template in one file, entries are formatted and sorted manually;
+the ACL Bib\TeX{} style file is not used. Compile twice to resolve citations.
+Add your own entries inside \texttt{\string\projectreferences} below.
+The example reference is separate and disappears automatically with
+\texttt{\string\showguidancefalse}; your project references remain visible.
+If you use the example paper in your project, copy its entry into
+\texttt{\string\projectreferences} with a new citation key and cite that key.}
+
+% STUDENT REFERENCES: add your \bibitem entries between these braces.
+% Copy the structure of the example below, using a unique key for each source.
+% Keep entries in alphabetical order. Do not add a thebibliography environment.
+\newcommand{\projectreferences}{%
+  % Add your project's reference entries here.
+}
+
+% Print student references in both modes. An empty list shows only the heading.
+\newcommand{\emptyprojectreferences}{}
+\ifx\projectreferences\emptyprojectreferences
+  \section*{References}
+\else
+  \begin{thebibliography}{99}
+    \projectreferences
+  \end{thebibliography}
+\fi
+
+% Teaching example only: never included when guidance is hidden.
+\ifshowguidance
+\begingroup
+\renewcommand{\refname}{Example Reference (Guidance Only)}
+\begin{thebibliography}{99}
+\bibitem[Rajpurkar et~al.(2018)Rajpurkar, Jia, and Liang]{rajpurkar2018know}
+Pranav Rajpurkar, Robin Jia, and Percy Liang. 2018.
+\href{https://doi.org/10.18653/v1/P18-2124}{Know What You Don't Know:
+Unanswerable Questions for SQuAD}.
+In \textit{Proceedings of the 56th Annual Meeting of the Association for
+Computational Linguistics (Volume 2: Short Papers)}, pages 784--789,
+Melbourne, Australia. Association for Computational Linguistics.
+\end{thebibliography}
+\endgroup
+\fi
+
+\ifmilestone\else
+\ifincludeappendix
+\appendix
+\section{Additional Material}
+\guidance{\textbf{Final report only; optional.} Include any appendix in the
+same PDF as the main report. Appendices do not count toward the 8--10 page limit.
+Use them for supplementary details, figures, examples, or results. Graders are
+not required to read the appendix, so the main report must contain the evidence
+needed to support your claims.}
+[Add optional supplementary material here, or disable the appendix.]
+\fi
+\fi
+
+% This entire assignment guide disappears with \showguidancefalse.
+\ifshowguidance
+\clearpage
+\begingroup
+\color{guidanceblue}
+\section*{Assignment Guide --- Remove from the Submitted Report}
+This guide and the blue section prompts consolidate the supplied course
+instructions. They are not part of your report. Set
+\texttt{\string\showguidancefalse} before submitting, remove every placeholder,
+and check the length of the resulting PDF.
+
+\subsection*{What Changes Between the Milestone and Final Report?}
+\begin{itemize}
+\item \textbf{Both reports:} The project title, all team members' names and
+university email addresses, Abstract, Related Work,
+Approach, Experiments (Data, Evaluation Method, Experimental Details, and
+Results), and References. For the milestone, these can be concise and
+preliminary; develop and update them for the final report.
+\item \textbf{Milestone only:} A separate Future Work section explaining the
+remaining project plan. Cover motivation and scope briefly in the abstract and
+approach. Early analysis is encouraged within Results, but a dedicated Analysis
+section is not needed.
+\item \textbf{Final report only:} A full Introduction; a dedicated Analysis
+section for qualitative evaluation, error analysis, ablations, or interpretability
+findings as appropriate; a Conclusion covering findings, lessons, and limitations;
+and Team Contributions. An appendix is optional.
+Future research directions may be included in the Conclusion.
+\end{itemize}
+The mode switch selects these sections automatically. The optional final-report
+appendix is enabled separately with \texttt{\string\includeappendixtrue}.
+
+\subsection*{Audience and Structure}
+Write for a fellow student who has taken this course. Assume knowledge of
+the material covered in lectures and practical sessions, but define new or project-specific terminology
+concisely. Write in the style of a technical or research paper, using clear,
+well-organized paragraphs. Clear and concise writing is valued; extra length
+does not imply better work.
+
+\ifmilestone
+\subsection*{Milestone Requirements}
+Each team should submit one milestone report as a PDF generated using this template. The maximum
+is \textbf{two pages of written content}; figures and references are excluded.
+Significantly exceeding the written-content limit may be penalized.
+
+Include the project title, all team members' names and university email
+addresses, abstract, related work, approach, experiments (data, evaluation,
+experimental details, and results), future work, and references. Optional key
+information covers cross-listing with another course, external mentors, and
+external collaborators. Introduction, analysis, conclusion, and team
+contributions are not milestone requirements. Qualitative examples are optional.
+
+The milestone should demonstrate meaningful progress, provide practice in
+technical writing, and enable early feedback. It is a preliminary version of
+several final-report sections, so strong work now will help with the final paper.
+
+\subsection*{Milestone Grading and Feedback}
+\begin{itemize}
+\item \textbf{Progress:} As a rough guideline, complete approximately
+40\% of your planned work. What counts as good progress depends on whether you
+are implementing from scratch, extending a codebase, or applying existing code.
+\item \textbf{Understanding:} Demonstrate understanding of the problem and
+motivation, tasks and datasets, methods and baselines, and evaluation metrics.
+\item \textbf{Writing quality:} Write clearly and concisely, organize your
+report logically, and cover all required sections. Explain assumptions and
+technical terms so that a fellow student can follow the report.
+\end{itemize}
+\else
+\subsection*{Final Report Requirements}
+Each team submits one final report of \textbf{8--10 pages}, excluding references
+and optional appendices. The abstract must be \textbf{under 300 words}.
+Include the title, all team members' names and university email addresses,
+abstract, introduction, related work, conclusion, and references. Include
+1--2 sentences describing each of the three team members' contributions.
+
+You may adapt, combine, or reorder the remaining sections to suit your project.
+Cover the methods and baselines, data and tasks, evaluation,
+experimental details, results, and qualitative analysis described in the
+section prompts. A final report should go beyond raw metrics.
+
+An optional appendix belongs in the same PDF and is excluded from the page
+limit. Graders are not required to read it, so keep the evidence essential to
+your conclusions in the main report.
+
+\subsection*{Final Report Grading}
+Grading is holistic and considers originality, experimental design,
+thoroughness of evaluation, amount of work, quality of analysis and writing,
+and demonstrated understanding.
+
+For projects applying known methods to known tasks, emphasize careful
+experimentation, strong baselines, and thoughtful analysis. For experimental
+or interpretability projects, emphasize clarity of ideas, appropriate
+experimental design, and defensible analysis.
+
+Absolute metric values and final performance are not grading criteria unless
+they reveal a problem with the experimental setup. Trying sensible approaches
+without outperforming a baseline is acceptable when the process and results
+are clearly communicated. Explain and justify how you approach the problem,
+design experiments, and analyze the results.
+
+\subsection*{Code Sharing}
+You are encouraged to include a GitHub repository link for your project code.
+If this is not feasible, a ZIP archive is an acceptable fallback. Code is not
+graded directly; it supports transparency and reproducibility.
+\fi
+
+\subsection*{Technical Writing Advice and Resources}
+Study how NLP or machine learning papers are structured, how they explain
+technical ideas, and what each section contains. Revisit papers you have already read, identify passages that were
+easy or difficult to understand, and adopt effective writing practices. Ask a
+friend to read your draft for clarity, even if they do not know the topic.
+
+The supplied final-report instructions recommend these resources:
+\begin{itemize}
+\item Jason Eisner,
+\href{https://www.cs.jhu.edu/~jason/advice/write-the-paper-first.html}{Write the Paper First}.
+\item \href{https://online.stanford.edu/courses/som-y0010-writing-sciences}{Writing in the Sciences} (online course).
+\item \href{https://stanford.edu/class/ee267/WIM/TechWritingTips.pdf}{Technical Writing Tips}.
+\end{itemize}
+
+\subsection*{Source Acknowledgment}
+Consolidated from the course's final-report and milestone instructions and its
+report templates. The supplied course instructions are based on Stanford
+CS224N's \href{https://web.stanford.edu/class/cs224n/project/CS224N_Final_Project_Report_Instructions_2025.pdf}{2025 final report instructions}
+and \href{https://web.stanford.edu/class/cs224n/project_w25/CS224N_Final_Project_Milestone_Instructions__Winter_2025_.pdf}{Winter 2025 milestone instructions}.
+The embedded layout is adapted from the supplied NeurIPS 2019 course style.
+The course requirements reproduced here govern this assignment.
+\endgroup
+\fi
+
+% Formatting examples: visible only while guidance is enabled.
+% Copy the relevant environments into your report and replace the example data.
+\ifshowguidance
+\clearpage
+\section*{Formatting Examples --- Remove from the Submitted Report}
+These examples test tables, vector graphics, equations, citations, and
+cross-references. All values are fictional and illustrate formatting only.
+This page disappears with \texttt{\string\showguidancefalse}.
+
+\subsection*{A Results Table}
+Table~\ref{tab:formatting-demo} uses \texttt{booktabs} rules, aligned numerical
+columns, and bold text to highlight the best example score. Put table captions
+above the table and place the label immediately after the caption.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fictional results for a formatting demonstration. Higher scores
+  are better; these values do not describe a real experiment.}
+  \label{tab:formatting-demo}
+  \begin{tabular}{lrrr}
+    \toprule
+    Method & Accuracy (\%) & F1 & Training time (min) \\
+    \midrule
+    Baseline & 72.4 & 0.701 & 8 \\
+    Transformer & 81.6 & 0.803 & 24 \\
+    Transformer + tuning & \textbf{83.2} & \textbf{0.821} & 31 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection*{A Diagram and a Plot}
+Figure~\ref{fig:formatting-demo} contains two vector graphics drawn directly
+in LaTeX, so no image files are needed. Put figure captions below the graphics.
+The left panel shows a simple processing pipeline; the right panel illustrates
+a training curve using fictional data.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\linewidth}
+    \centering
+    \begin{tikzpicture}[x=1cm,y=1cm]
+      \node[draw=guidanceblue,fill=guidanceblue!8,rounded corners,
+        minimum width=3.5cm,minimum height=0.65cm] (input) at (0,2.8) {Input tokens};
+      \node[draw=guidanceblue,fill=guidanceblue!15,rounded corners,
+        minimum width=3.5cm,minimum height=0.65cm] (model) at (0,1.4) {Transformer};
+      \node[draw=guidanceblue,fill=guidanceblue!8,rounded corners,
+        minimum width=3.5cm,minimum height=0.65cm] (output) at (0,0) {Prediction};
+      \draw[->,thick] (input) -- (model);
+      \draw[->,thick] (model) -- (output);
+    \end{tikzpicture}
+    \par\small (a) Example model pipeline
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.50\linewidth}
+    \centering
+    \begin{tikzpicture}[x=0.75cm,y=1.3cm,font=\small]
+      \draw[gray!25] (0,1) -- (5,1);
+      \draw[gray!25] (0,2) -- (5,2);
+      \draw[->] (0,0) -- (5.35,0) node[right] {Epoch};
+      \draw[->] (0,0) -- (0,2.5) node[above] {Loss};
+      \foreach \x in {1,2,3,4,5}
+        \draw (\x,0.04) -- (\x,-0.04) node[below] {\x};
+      \foreach \y in {0,1,2}
+        \draw (0.05,\y) -- (-0.05,\y) node[left] {\y};
+      \draw[guidanceblue,thick] plot coordinates
+        {(1,2.1) (2,1.45) (3,0.95) (4,0.66) (5,0.48)};
+      \foreach \x/\y in {1/2.1,2/1.45,3/0.95,4/0.66,5/0.48}
+        \fill[guidanceblue] (\x,\y) circle (2pt);
+    \end{tikzpicture}
+    \par\small (b) Fictional training loss
+  \end{minipage}
+  \caption{Self-contained graphics demonstrating arrows, labels, color,
+  and plotted data. Both panels are illustrative examples.}
+  \label{fig:formatting-demo}
+\end{figure}
+
+\subsection*{An Equation and Citations}
+Equation~\eqref{eq:formatting-demo} shows a numbered equation with a
+cross-reference. Here, $N$ is the number of labeled examples, $x_i$ is an input,
+$y_i$ is its target label, and $p_\theta$ is the model's predicted probability.
+\begin{equation}
+  \mathcal{L}(\theta) = -\frac{1}{N}\sum_{i=1}^{N}
+  \log p_\theta(y_i\mid x_i).
+  \label{eq:formatting-demo}
+\end{equation}
+For citation formatting, compare the narrative form
+\citet{rajpurkar2018know} with the parenthetical form
+\citep{rajpurkar2018know}. These citations refer to the example bibliography
+entry, not to the fictional results above.
+\clearpage % Keep example floats inside the guidance-only block.
+\fi
+
+\end{document}
