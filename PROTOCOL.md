@@ -45,6 +45,9 @@ run with these settings. Change a setting only by team agreement, then for **all
   exceed. Per-paragraph scoring was tested and agreed *less* with the WMT25 human ESA scores (segment-level
   Spearman 0.30 vs 0.36; system-level 0.46 vs 0.61), so it is not used. chrF++ agreed best (system-level 0.90).
 - bf16 XCOMET (`--bf16`) is for local checks only; it writes separate files and is never reported.
+- **Cut-off rate** (% of segments where generation hit `max_new_tokens`, i.e. a repetition loop) is reported next to the
+  scores. The share of non-Estonian output (langid) is a diagnostic in `results/analysis.<dataset>.md` only: XCOMET-XL
+  gives untranslated English output fairly high scores, so read XCOMET together with it.
 - Added later, on the same outputs: LLM-as-judge (validated against human scores first) and human evaluation of 50–100 test segments.
 
 ## Selecting the 3 models to fine-tune

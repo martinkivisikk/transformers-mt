@@ -12,6 +12,9 @@ mt+src+ref and cuts the sequence at 512 XLM-R tokens, which about half of the 19
 so the end of the reference is cut off. Per-paragraph scoring was tested against the WMT25 human ESA scores
 and agreed less with them (segment-level Spearman 0.30 vs 0.36, system-level 0.46 vs 0.61), so it is not used.
 
+cut_off = % of segments where generation hit the max_new_tokens limit (translate.py's `hit_max`), almost always a
+repetition loop; empty for the WMT25 participant systems. Language checks and significance tests: src/analyze.py.
+
 Writes results/scores.<dataset>.csv (system level), results/segments/<dataset>.<system>.jsonl (segment level,
 with XCOMET error spans) and results/metadata.json (metric versions); --bf16 writes *.bf16.csv and segments.bf16/.
 XCOMET scores are cached in results/comet_cache.jsonl, so a re-run only scores new hypotheses.
@@ -50,12 +53,14 @@ class CometCache:
                 self.scores[r["k"]] = r["v"]
                 self.spans[r["k"]] = r.get("spans")
 
-    def fill(self, triples, batch_size, bf16):
+    def fill(self, triples, batch_size, bf16, cached_only=False):
         """Score all not-yet-cached (src, hyp, ref) triples in ONE predict call (model loaded once, then freed)."""
         need = {key(*t): t for t in triples if t[1].strip() and key(*t) not in self.scores}
         print(f"XCOMET-XL: {len(need)} new segments to score ({len(triples) - len(need)} cached or empty)")
         if not need:
             return
+        if cached_only:
+            raise SystemExit(f"--cached-only: {len(need)} segments are not in {self.path.name}; nothing written")
         import torch
         from comet import load_from_checkpoint
         from huggingface_hub import snapshot_download
@@ -102,6 +107,8 @@ def main():
     ap.add_argument("--no-wmt25-systems", action="store_true", help="skip the WMT25 participant systems")
     ap.add_argument("--bf16", action="store_true", help="XCOMET in bf16 (halves VRAM; own cache; not for reporting)")
     ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--cached-only", action="store_true", help="never run XCOMET; stop if a score is not cached "
+                    "(to rebuild the tables without a GPU)")
     args = ap.parse_args()
 
     seg_dir = RES / ("segments.bf16" if args.bf16 else "segments")
@@ -109,9 +116,12 @@ def main():
     refs = {ds: {r["id"]: r for r in read_jsonl(ROOT / "data" / "eval" / f"{ds}.en-et.jsonl")} for ds in args.datasets}
 
     systems, human = {}, defaultdict(dict)  # (dataset, system) -> {id: hyp};  system -> {id: ESA}
+    hit_max = {}  # (dataset, system) -> {id: bool}; only for our own outputs
     for ds in args.datasets:
         for p in sorted((ROOT / args.outputs / ds).glob("*.jsonl")):
-            systems[(ds, p.stem)] = {r["id"]: r["hyp"] for r in read_jsonl(p)}
+            out = read_jsonl(p)
+            systems[(ds, p.stem)] = {r["id"]: r["hyp"] for r in out}
+            hit_max[(ds, p.stem)] = {r["id"]: r["hit_max"] for r in out}
     if "wmt25" in args.datasets and not args.no_wmt25_systems:
         for r in read_jsonl(ROOT / "data" / "eval" / "wmt25.en-et.systems.jsonl"):
             name = f"WMT25:{r['system']}"
@@ -125,7 +135,7 @@ def main():
 
     # bf16 and fp32 scores are cached separately so they can never be mixed.
     cache = CometCache(RES / ("comet_cache.bf16.jsonl" if args.bf16 else "comet_cache.jsonl"))
-    cache.fill([t for (ds, _), hyps in systems.items() for t in triples(ds, hyps)], args.batch_size, args.bf16)
+    cache.fill([t for (ds, _), hyps in systems.items() for t in triples(ds, hyps)], args.batch_size, args.bf16, args.cached_only)
 
     bleu, chrf = sacrebleu.metrics.BLEU(), sacrebleu.metrics.CHRF(word_order=2)  # chrF++ = chrF with word bigrams
     rows = []
@@ -135,10 +145,12 @@ def main():
         if len(ids) < len(R):
             print(f"[warn] {ds}/{name}: {len(ids)}/{len(R)} segments translated; scoring the subset")
         src, hyp, ref = [R[i]["src"] for i in ids], [hyps[i] for i in ids], [R[i]["ref"] for i in ids]
+        hm = hit_max.get((ds, name), {})
         seg = []
         for i, s, h, r in zip(ids, src, hyp, ref):
             score, spans = cache.get(s, h, r)
-            seg.append(dict(id=i, hyp=h, xcomet_xl=score, xcomet_xl_error_spans=spans, human_esa=human[name].get(i)))
+            seg.append(dict(id=i, hyp=h, xcomet_xl=score, xcomet_xl_error_spans=spans, hit_max=hm.get(i),
+                            human_esa=human[name].get(i)))
         hs = [x["human_esa"] for x in seg if x["human_esa"] is not None]
         rows.append(dict(
             dataset=ds,
@@ -147,6 +159,7 @@ def main():
             BLEU=bleu.corpus_score(hyp, [ref]).score,
             chrFpp=chrf.corpus_score(hyp, [ref]).score,
             xcomet_xl=100 * sum(x["xcomet_xl"] for x in seg) / len(seg),
+            cut_off=100 * sum(hm[i] for i in ids) / len(ids) if hm else None,
             human_esa=sum(hs) / len(hs) if hs else None,
         ))
         with open(seg_dir / f"{ds}.{name.replace(':', '_')}.jsonl", "w", encoding="utf-8") as f:

@@ -15,7 +15,8 @@ src/                 Python code
   build_train_data.py  OpenSubtitles + SynEstParallel -> data/train/en-et.train15k.jsonl
   translate.py       batched greedy translation (baseline or LoRA adapter) -> outputs/
   finetune.py        LoRA fine-tuning -> checkpoints/
-  score.py           BLEU, chrF++, XCOMET-XL -> results/      (runs in the scoring env)
+  score.py           BLEU, chrF++, XCOMET-XL, cut-off rate -> results/      (runs in the scoring env)
+  analyze.py         significance, loops, output language, domains -> results/analysis.<dataset>.md
 scripts/
   download_data.sh   raw WMT files (pinned, sha256-checked)
   smoke_test.sh      local check: a few segments per model
@@ -26,7 +27,7 @@ data/
   train/             training sets + stats                                                            [committed]
   raw/               downloads                                                                        [not in git]
 outputs/<dataset>/<system>.jsonl     translations                                                     [committed]
-results/             scores.<dataset>.csv, segments/, metadata.json                                   [committed]
+results/             scores.<dataset>.csv, analysis.<dataset>.md, segments/, metadata.json            [committed]
 checkpoints/, logs/  LoRA adapters, job logs                                                          [not in git]
 report/              LaTeX report (course template)
 ```
@@ -59,12 +60,15 @@ without the extra).
 scripts/smoke_test.sh
 
 # 2. baselines: all six models on WMT25, then scoring (HPC)
-scripts/hpc/submit_baselines.sh          # -> outputs/wmt25/<model>.jsonl, results/scores.wmt25.csv
+scripts/hpc/submit_baselines.sh          # -> outputs/wmt25/<model>.jsonl, results/scores.wmt25.csv + analysis.wmt25.md
 
 # 3. fine-tuning: the three selected models, same settings (HPC)
 scripts/hpc/submit_finetune.sh tower:tower.all15k qwen:qwen.all15k llama:llama.all15k   # example: the 3 selected
 scripts/hpc/submit_finetune.sh tower:tower.clean1 ... -- --train data/train/en-et.clean1.jsonl
 ```
+
+Re-build the tables without a GPU (all XCOMET scores cached): `envs/scoring/.venv/bin/python src/score.py --cached-only`,
+then `envs/scoring/.venv/bin/python src/analyze.py`.
 
 Single steps: `sbatch scripts/hpc/translate.sbatch --model qwen --dataset wmt24pp`,
 `sbatch scripts/hpc/score.sbatch --datasets wmt24pp`, `sbatch scripts/hpc/finetune.sbatch --model qwen --run qwen.all15k`.

@@ -9,6 +9,8 @@ dependencies = [
     "unbabel-comet==2.2.7",
     "sacrebleu==2.6.0",
     "pandas",
+    "langid==1.1.6",  # language ID in src/analyze.py
+    "scipy",
     "setuptools<81",  # torchmetrics 0.10 (pinned by COMET) imports pkg_resources
 ]
 
