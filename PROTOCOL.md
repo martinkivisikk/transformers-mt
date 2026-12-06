@@ -41,8 +41,11 @@ run with these settings. Change a setting only by team agreement, then for **all
 
 - **BLEU** and **chrF++** (sacrebleu 2.6.0, corpus level, signatures in `results/metadata.json`).
 - **XCOMET-XL** (unbabel-comet 2.2.7, fp32, on the HPC), on whole WMT25 chunks, mean × 100.
-  Known limit, to state in the report: COMET cuts mt+src+ref at 512 tokens, which about half of the WMT25 chunks
-  exceed. Per-paragraph scoring was tested and agreed *less* with the WMT25 human ESA scores (segment-level
+  Known limit, to state in the report: XCOMET scores three inputs (mt+src, mt+ref, mt+src+ref) and cuts each at
+  512 tokens. The three-way input is cut in about half of the WMT25 chunks (38–57% by system), mostly losing the
+  end of the reference; the two-way inputs are cut in 5–7% for the reference and the best WMT25 systems and up to
+  26% for our wordiest outputs, so longer outputs lose somewhat more context. Outputs over 510 tokens lose their
+  end, but on WMT25 these are all repetition loops (cut-off rate) and score ~0.15 anyway. Per-paragraph scoring was tested and agreed *less* with the WMT25 human ESA scores (segment-level
   Spearman 0.30 vs 0.36; system-level 0.46 vs 0.61), so it is not used. chrF++ agreed best (system-level 0.90).
 - bf16 XCOMET (`--bf16`) is for local checks only; it writes separate files and is never reported.
 - **Cut-off rate** (% of segments where generation hit `max_new_tokens`, i.e. a repetition loop) is reported next to the
