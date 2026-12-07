@@ -1,0 +1,12 @@
+{"id": "wmt25_en-et_EE_#_literary_#_rink_rats_chapter2_#_0", "domain": "literary", "judge_score": 95, "raw_response": "95<|im_end|>", "decoded_response": "95", "judge_prompt_tokens": 539, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_literary_#_rink_rats_chapter2_#_3", "domain": "literary", "judge_score": 92, "raw_response": "92<|im_end|>", "decoded_response": "92", "judge_prompt_tokens": 691, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_literary_#_rink_rats_chapter2_#_42", "domain": "literary", "judge_score": 95, "raw_response": "95<|im_end|>", "decoded_response": "95", "judge_prompt_tokens": 766, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_news_#_guardian.230737_#_1", "domain": "news", "judge_score": 95, "raw_response": "95<|im_end|>", "decoded_response": "95", "judge_prompt_tokens": 537, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_news_#_nytimes.153341_#_0", "domain": "news", "judge_score": 100, "raw_response": "100<|im_end|>", "decoded_response": "100", "judge_prompt_tokens": 277, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_news_#_nytimes.153341_#_3", "domain": "news", "judge_score": 95, "raw_response": "95<|im_end|>", "decoded_response": "95", "judge_prompt_tokens": 1046, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_social_#_114300646822630777_#_6", "domain": "social", "judge_score": 92, "raw_response": "92<|im_end|>", "decoded_response": "92", "judge_prompt_tokens": 531, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_social_#_114300646822630777_#_8", "domain": "social", "judge_score": 0, "raw_response": "0<|im_end|>", "decoded_response": "0", "judge_prompt_tokens": 256, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_social_#_114417630342798842_#_18", "domain": "social", "judge_score": 85, "raw_response": "85<|im_end|>", "decoded_response": "85", "judge_prompt_tokens": 1181, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_speech_#_vid_OmK3XTCDbbs_#_0", "domain": "speech", "judge_score": 85, "raw_response": "85<|im_end|>", "decoded_response": "85", "judge_prompt_tokens": 653, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_speech_#_vid_YNQ_7eV3WcE_#_0", "domain": "speech", "judge_score": 92, "raw_response": "92<|im_end|>", "decoded_response": "92", "judge_prompt_tokens": 830, "status": "ok"}
+{"id": "wmt25_en-et_EE_#_speech_#_vid_rU8nY03Lo5s_#_0", "domain": "speech", "judge_score": 85, "raw_response": "85<|im_end|>", "decoded_response": "85", "judge_prompt_tokens": 512, "status": "ok"}

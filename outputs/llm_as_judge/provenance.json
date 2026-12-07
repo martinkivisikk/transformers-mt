@@ -1,0 +1,21 @@
+{
+  "repo_commit": "bfa10795c0553cb1f7b5c83e8417a2a90bc02645",
+  "original_input_sha256": {
+    "apertus.all15k.jsonl": "f3c6097479097aa87ae3c03fed20fc041a8eb3dd88f762ce7173cd2a2bd3d842",
+    "apertus.jsonl": "e67542cbcdb92ae386b0d63931d0edc34af4e1bf3d116c04cc6cb6bbb896f143",
+    "eurollm.all15k.jsonl": "653336a67c0c3d47c5f42578c4f23769d06a98d8a1766358d9cd91521dbf912f",
+    "eurollm.jsonl": "7efc135c8e8e0751bd86e4dd6e91f12850ebc34097689cc6e606f082c7d169fc",
+    "gemma.all15k.jsonl": "89282c04e5ddc88690e64bfefaaab779c73d8ab8e6a7c0f0f3f342c633f4eb6c",
+    "gemma.jsonl": "e92d391b75283f0ac830219afecab394e80dcea5a8ac5af45cd20134d962c07f",
+    "llama.all15k.jsonl": "d641e2753e8b37f462d2cd73a6b9acb867213163d64cb1fa69bb7af4c6464e37",
+    "llama.jsonl": "4825fa3590c779b42d827a1599963f60361516769fa98081e12d0d857eedbed3",
+    "qwen.jsonl": "e2a77022e9f1b57c5581a26f29be1100219dae625a9696e40e2be7573f9f1361",
+    "tower.all15k.jsonl": "ee30cbd1a7ca8c0a91aa435b34f8d0e05db93633b232ebb237c2bbcafbf68fc2",
+    "tower.jsonl": "87d58595ba136114109d47257669be90d63e5f4231a8c05c6a16afd1c0968ba3"
+  },
+  "benchmark_sha256": "ff42c46c3383b0b20b4d9be912ebc0a4e3011cfb99735bd4dfc451c6bca7284e",
+  "calibration_source_sha256": "488c0ca39354ea1a1a129f2311f046853bbd7268020b5d3630dc3a0c4101842c",
+  "same_benchmark_text_as_prior_rocket_run": false,
+  "judge_script_sha256": "7ba8b47a550ad32e67548d923c0162f6b442b6192c8d8c4b7b86833bd30faaf3",
+  "judge_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0"
+}

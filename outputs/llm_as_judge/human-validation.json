@@ -1,0 +1,43 @@
+{
+  "systems": [
+    {
+      "system": "Gemini-2.5-Pro",
+      "n": 12,
+      "judge_mean": 86.75,
+      "human_mean": 76.25
+    },
+    {
+      "system": "GPT-4.1",
+      "n": 12,
+      "judge_mean": 86.58333333333333,
+      "human_mean": 73.29166666666667
+    },
+    {
+      "system": "Yolu",
+      "n": 12,
+      "judge_mean": 84.25,
+      "human_mean": 56.708333333333336
+    },
+    {
+      "system": "Claude-4",
+      "n": 12,
+      "judge_mean": 84.91666666666667,
+      "human_mean": 59.958333333333336
+    },
+    {
+      "system": "EuroLLM-22B",
+      "n": 12,
+      "judge_mean": 91.75,
+      "human_mean": 48.208333333333336
+    },
+    {
+      "system": "IRB-MT",
+      "n": 12,
+      "judge_mean": 76.33333333333333,
+      "human_mean": 30.791666666666668
+    }
+  ],
+  "n": 72,
+  "pooled_segment_spearman": 0.10795467263762537,
+  "system_mean_spearman": 0.42857142857142855
+}
