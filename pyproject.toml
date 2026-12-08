@@ -13,6 +13,7 @@ dependencies = [
     "sacrebleu==2.6.0",
     "pandas",
     "tqdm",
+    "openpyxl",
 ]
 
 [project.optional-dependencies]

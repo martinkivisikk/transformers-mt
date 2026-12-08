@@ -1,0 +1,45 @@
+{
+  "seed": 42,
+  "segments": [
+    "wmt25_en-et_EE_#_literary_#_rink_rats_chapter2_#_0",
+    "wmt25_en-et_EE_#_news_#_guardian.230737_#_1",
+    "wmt25_en-et_EE_#_speech_#_vid_OmK3XTCDbbs_#_0",
+    "wmt25_en-et_EE_#_social_#_114300646822630777_#_6",
+    "wmt25_en-et_EE_#_literary_#_rink_rats_chapter2_#_22",
+    "wmt25_en-et_EE_#_news_#_guardian.231311_#_3",
+    "wmt25_en-et_EE_#_news_#_en.ndtv.com.357237_#_1",
+    "wmt25_en-et_EE_#_news_#_guardian.229338_#_6",
+    "wmt25_en-et_EE_#_news_#_nytimes.153341_#_0",
+    "wmt25_en-et_EE_#_news_#_brisbanetimes.com.au.306576_#_2",
+    "wmt25_en-et_EE_#_social_#_114417630342798842_#_3",
+    "wmt25_en-et_EE_#_social_#_114157282362077575_#_0",
+    "wmt25_en-et_EE_#_social_#_114174389242714730_#_5",
+    "wmt25_en-et_EE_#_speech_#_vid_nNjtLybPRjM_#_0",
+    "wmt25_en-et_EE_#_speech_#_vid_rU8nY03Lo5s_#_0"
+  ],
+  "calibration": [
+    "wmt25_en-et_EE_#_literary_#_rink_rats_chapter2_#_0",
+    "wmt25_en-et_EE_#_news_#_guardian.230737_#_1",
+    "wmt25_en-et_EE_#_speech_#_vid_OmK3XTCDbbs_#_0",
+    "wmt25_en-et_EE_#_social_#_114300646822630777_#_6"
+  ],
+  "calibration_system": "IRB-MT",
+  "sentences": {
+    "wmt25_en-et_EE_#_literary_#_rink_rats_chapter2_#_0": 6,
+    "wmt25_en-et_EE_#_news_#_guardian.230737_#_1": 3,
+    "wmt25_en-et_EE_#_speech_#_vid_OmK3XTCDbbs_#_0": 6,
+    "wmt25_en-et_EE_#_social_#_114300646822630777_#_6": 4,
+    "wmt25_en-et_EE_#_literary_#_rink_rats_chapter2_#_22": 8,
+    "wmt25_en-et_EE_#_news_#_guardian.231311_#_3": 3,
+    "wmt25_en-et_EE_#_news_#_en.ndtv.com.357237_#_1": 3,
+    "wmt25_en-et_EE_#_news_#_guardian.229338_#_6": 2,
+    "wmt25_en-et_EE_#_news_#_nytimes.153341_#_0": 1,
+    "wmt25_en-et_EE_#_news_#_brisbanetimes.com.au.306576_#_2": 2,
+    "wmt25_en-et_EE_#_social_#_114417630342798842_#_3": 3,
+    "wmt25_en-et_EE_#_social_#_114157282362077575_#_0": 2,
+    "wmt25_en-et_EE_#_social_#_114174389242714730_#_5": 3,
+    "wmt25_en-et_EE_#_speech_#_vid_nNjtLybPRjM_#_0": 3,
+    "wmt25_en-et_EE_#_speech_#_vid_rU8nY03Lo5s_#_0": 2
+  },
+  "total_sentences": 51
+}

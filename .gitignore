@@ -42,3 +42,6 @@ report/*.pdf
 .DS_Store
 .env
 *.env
+
+# temporary omits
+human_eval/keys/
