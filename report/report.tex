@@ -2,27 +2,27 @@
 % Compile this file with pdfLaTeX (twice to resolve citations).
 % No separate .sty or .bib file is needed.
 %
-% 1. Choose milestone or final report below.
+% 1. Choose the intermediate or final report below.
 % 2. Replace the title, authors, and [Write ...] placeholders.
 % 3. Read the blue guidance and the assignment guide at the end.
 % 4. Before submitting, set \showguidancefalse and check the page limit.
 %    Hiding guidance does NOT remove unfilled placeholders.
-% 5. Add author--year \bibitem entries inside \projectreferences below,
-%    alphabetically by first author's surname. The example hides automatically.
+% 5. Add your references to the thebibliography environment below.
+%    The example reference is hidden when guidance is off.
 %    Use \citep{key} for (Author, Year), or \citet{key} for Author (Year).
 %
 \documentclass[10pt]{article}
 
 \newif\ifmilestone
-\milestonetrue                 % Use \milestonetrue for the milestone.
+\milestonetrue                 % Use \milestonefalse for the final report.
 \newif\ifshowguidance
-\showguidancetrue               % Use \showguidancefalse before submission.
+\showguidancetrue              % Use \showguidancefalse before submission.
 \newif\ifincludeappendix
 \includeappendixfalse          % Optional FINAL-report appendix only.
 
 \title{Title of your project\\[1em]
   {\small\normalfont MTAT.06.055 Transformers Project ---
-  \ifmilestone Milestone Report\else Final Report\fi}}
+  \ifmilestone Intermediate Report\else Final Report\fi}}
   
 \author{First Author \\
   Affiliation / Address line 1 \\
@@ -45,7 +45,7 @@
 
 % BEGIN EMBEDDED COURSE STYLE -- no external style file required.
 \makeatletter
-% Adapted from the supplied neurips_2019.sty for named course reports.
+% Adapted from neurips_2019.sty for named course reports.
 % fonts
 \renewcommand{\rmdefault}{ptm}
 \renewcommand{\sfdefault}{phv}
@@ -300,34 +300,19 @@
 \begin{document}
 \maketitle
 
-\guidance{\textbf{Using this template.} Replace the placeholders with your
-own text. The blue guidance disappears when you set
-\texttt{\string\showguidancefalse} near the top of this file. A complete
-assignment guide follows the references; it also disappears with that setting.
-Set \texttt{\string\milestonetrue} for the milestone or
-\texttt{\string\milestonefalse} for the final report. This automatically shows
-the sections appropriate to that stage.
-Teams must have \textbf{three members}. Both reports must include the project
-title, all three team members' names, and
-their university email addresses in the title and author block.
-\ifmilestone
-Submit one PDF per team using this template. Maximum: \textbf{two pages of
-written content}, excluding figures and references. All sections shown in
-milestone mode are required. The abstract should be a few sentences.
-\else
-Submit one final report per team. Length: \textbf{8--10 pages}, excluding
-references and optional appendices. The abstract must be \textbf{under 300 words}.
-The abstract, introduction, related work,
-conclusion, and references are required. Other sections may be adapted, merged,
-or reordered to suit the project; retain the relevant experimental and analysis
-content. Include a Team Contributions section.
-\fi}
+\guidance{\textbf{Using this template.} Replace every placeholder in square
+brackets with your own text. Set \texttt{\string\milestonetrue} for the
+intermediate report or \texttt{\string\milestonefalse} for the final report; the
+sections for that stage are shown automatically. The blue guidance, the
+example reference, and the Assignment Guide at the end disappear when you set
+\texttt{\string\showguidancefalse}. See the Assignment Guide for team, length,
+and section requirements.}
 
 \ifmilestone
 \guidance{\textbf{Optional key information.} If applicable, state that the
 project is shared with another course, name any external mentor, and list any
-collaborators not enrolled in this course. Add this information below the author
-block, before the abstract.}
+collaborators not enrolled in this course.}
+[Optional key information; delete this line if it does not apply.]
 \fi
 
 \begin{abstract}
@@ -336,8 +321,9 @@ In a few sentences, explain the problem and why it matters, state your goals,
 and summarize your current progress or preliminary findings. Clearly distinguish
 work you have completed from work you plan to do.
 \else
-In fewer than 300 words, explain the problem and why it matters, describe the
-task and its context, summarize your approach, and highlight your main findings.
+In \textbf{under 300 words}, explain the problem and why it matters, describe
+the task and its context, summarize your approach, and highlight your main
+findings.
 \fi}
 [Write your abstract here.]
 \end{abstract}
@@ -362,16 +348,17 @@ why you chose your methods and baselines. Cite the work you discuss.}
 [Write your related work here.]
 
 \section{Approach}
-\guidance{Describe how you address the problem, including the model or system
-architecture, algorithms, or analysis methods relevant to your project. Use
-equations or figures when they help explain the approach. Describe your baselines
-and explain why they are appropriate. Give enough detail for a fellow student
-to understand them; for standard methods, a brief description and a reference
-may be sufficient. Your method does not have to be novel: applying or adapting
-existing methods is acceptable. Clearly identify what you developed or
-implemented yourself and what you reused or adapted. Cite existing methods
-and provide references or links for external code. Use consistent terminology
-and notation throughout the report.
+\guidance{Describe how you address the problem. Give enough detail for a
+fellow student to follow; for standard methods, a brief description and a
+citation may be enough. Your method does not have to be novel: applying or
+adapting existing methods is acceptable. Cover:
+\begin{itemize}
+\item the model or system architecture, algorithms, or analysis methods,
+  with equations or figures where they help;
+\item your baselines and why they are appropriate;
+\item what you developed or implemented yourselves and what you reused or
+  adapted, citing existing methods and linking to external code.
+\end{itemize}
 \ifmilestone Draft figures are acceptable at this stage.\fi}
 [Write your approach here.]
 
@@ -413,12 +400,12 @@ your approach. Discuss possible reasons for unexpected results.
 inform your next steps. Training curves may help illustrate convergence or
 training behavior. Early error analysis and qualitative examples are encouraged
 but optional; include them here if useful. A separate Analysis section is not
-needed for the milestone.\fi}
+needed for the intermediate report.\fi}
 [Present and discuss your results here.]
 
 \ifmilestone
 \section{Future Work}
-\guidance{\textbf{Milestone only.} Describe the work you plan to complete
+\guidance{\textbf{Intermediate report only.} Describe the work you plan to complete
 during the remainder of the project and explain why it is needed. Relate your
 plans to your progress and results so far. You may also describe additional
 goals to pursue if time permits.}
@@ -455,45 +442,25 @@ three team members describing their contributions to the project.}
 % \url{https://github.com/your-team/your-project}
 
 \guidance{\textbf{References are required.} Cite all prior work, datasets,
-methods, and external codebases that you rely on. Use ACL-style author--year
-citations: \texttt{\string\citep\{rajpurkar2018know\}} produces
-\citep{rajpurkar2018know}, while
-\texttt{\string\citet\{rajpurkar2018know\}} produces
-\citet{rajpurkar2018know}. The command \texttt{\string\cite} also gives a
-parenthetical citation.
+methods, and external code you rely on, using ACL-style author--year
+citations: \texttt{\string\citep\{rajpurkar2018know\}} gives
+\citep{rajpurkar2018know}, and \texttt{\string\citet\{rajpurkar2018know\}}
+gives \citet{rajpurkar2018know}; \texttt{\string\cite} works like
+\texttt{\string\citep}. List references alphabetically by the first author's
+surname, with full author names, year, title, publication details, and a DOI
+link where available, as in the example below. The comment above the
+reference list in the source file explains the entry format.}
 
-Keep the reference list unnumbered and arrange entries alphabetically by the
-first author's surname. Include the authors' full names, year, title, publication details,
-and a DOI link where available. Follow the example below. Each
-\texttt{\string\bibitem} needs an author--year label in square brackets;
-provide the appropriate author names and year in both the label and entry text.
-Distinguish works with the same authors and year using suffixes such as 2025a
-and 2025b in both places.
+% REFERENCES: add \bibitem entries in alphabetical order by first author's
+% surname. The label sets how \citet and \citep print the citation:
+%   One author:     \bibitem[Smith(2020)]{smith2020}
+%   Two authors:    \bibitem[Smith and Lee(2020)]{smith2020lee}
+%   Three or more:  \bibitem[Smith et~al.(2020)Smith, Lee, and Tamm]{smith2020tamm}
+% Same authors and year: use 2020a, 2020b in both the label and the entry.
 
-To keep this template in one file, entries are formatted and sorted manually;
-the ACL Bib\TeX{} style file is not used. Compile twice to resolve citations.
-Add your own entries inside \texttt{\string\projectreferences} below.
-The example reference is separate and disappears automatically with
-\texttt{\string\showguidancefalse}; your project references remain visible.
-If you use the example paper in your project, copy its entry into
-\texttt{\string\projectreferences} with a new citation key and cite that key.}
-
-% STUDENT REFERENCES: add your \bibitem entries between these braces.
-% Copy the structure of the example below, using a unique key for each source.
-% Keep entries in alphabetical order. Do not add a thebibliography environment.
-\newcommand{\projectreferences}{%
-  % Add your project's reference entries here.
-}
-
-% Print student references in both modes. An empty list shows only the heading.
-\newcommand{\emptyprojectreferences}{}
-\ifx\projectreferences\emptyprojectreferences
-  \section*{References}
-\else
-  \begin{thebibliography}{99}
-    \projectreferences
-  \end{thebibliography}
-\fi
+\begin{thebibliography}{99}
+% Add your references here
+\end{thebibliography}
 
 % Teaching example only: never included when guidance is hidden.
 \ifshowguidance
@@ -515,11 +482,9 @@ Melbourne, Australia. Association for Computational Linguistics.
 \ifincludeappendix
 \appendix
 \section{Additional Material}
-\guidance{\textbf{Final report only; optional.} Include any appendix in the
-same PDF as the main report. Appendices do not count toward the 8--10 page limit.
-Use them for supplementary details, figures, examples, or results. Graders are
-not required to read the appendix, so the main report must contain the evidence
-needed to support your claims.}
+\guidance{\textbf{Final report only; optional.} Use the appendix for
+supplementary details, figures, examples, or results. Keep the evidence your
+claims depend on in the main report.}
 [Add optional supplementary material here, or disable the appendix.]
 \fi
 \fi
@@ -529,57 +494,57 @@ needed to support your claims.}
 \clearpage
 \begingroup
 \color{guidanceblue}
-\section*{Assignment Guide --- Remove from the Submitted Report}
-This guide and the blue section prompts consolidate the supplied course
-instructions. They are not part of your report. Set
-\texttt{\string\showguidancefalse} before submitting, remove every placeholder,
-and check the length of the resulting PDF.
+\section*{Assignment Guide}
+This guide and the blue prompts in each section summarize the course
+requirements for the project reports. They are not part of your report.
+Before submitting, set \texttt{\string\showguidancefalse}, remove every
+placeholder, and check the length of the resulting PDF.
 
-\subsection*{What Changes Between the Milestone and Final Report?}
+\subsection*{Teams and Submission}
+Teams have \textbf{three members}. Each team submits one PDF made with this
+template. The title and author block must give the project title and all three
+team members' names and university email addresses.
+
+\subsection*{What Changes Between the Intermediate and Final Report?}
 \begin{itemize}
-\item \textbf{Both reports:} The project title, all team members' names and
-university email addresses, Abstract, Related Work,
-Approach, Experiments (Data, Evaluation Method, Experimental Details, and
-Results), and References. For the milestone, these can be concise and
-preliminary; develop and update them for the final report.
-\item \textbf{Milestone only:} A separate Future Work section explaining the
-remaining project plan. Cover motivation and scope briefly in the abstract and
-approach. Early analysis is encouraged within Results, but a dedicated Analysis
-section is not needed.
-\item \textbf{Final report only:} A full Introduction; a dedicated Analysis
-section for qualitative evaluation, error analysis, ablations, or interpretability
-findings as appropriate; a Conclusion covering findings, lessons, and limitations;
-and Team Contributions. An appendix is optional.
-Future research directions may be included in the Conclusion.
+\item \textbf{Both reports:} Abstract, Related Work, Approach, Experiments
+(Data, Evaluation Method, Experimental Details, and Results), and References.
+For the intermediate report, these can be concise and preliminary; develop
+and update them for the final report.
+\item \textbf{Intermediate report only:} A Future Work section explaining the remaining
+project plan. Cover motivation and scope briefly in the abstract. Early
+analysis is encouraged within Results, but a separate Analysis section is not
+needed.
+\item \textbf{Final report only:} A full Introduction; an Analysis section
+(qualitative evaluation, error analysis, ablations, or interpretability
+findings, as appropriate); a Conclusion covering findings, lessons,
+limitations, and possible future directions; and Team Contributions.
+An appendix is optional.
 \end{itemize}
-The mode switch selects these sections automatically. The optional final-report
-appendix is enabled separately with \texttt{\string\includeappendixtrue}.
+The mode switch shows the right sections automatically. Turn on the optional
+final-report appendix with \texttt{\string\includeappendixtrue}.
 
 \subsection*{Audience and Structure}
 Write for a fellow student who has taken this course. Assume knowledge of
-the material covered in lectures and practical sessions, but define new or project-specific terminology
-concisely. Write in the style of a technical or research paper, using clear,
-well-organized paragraphs. Clear and concise writing is valued; extra length
-does not imply better work.
+the material covered in lectures and practical sessions, but define new or
+project-specific terminology concisely. Write in the style of a technical or
+research paper, in clear, well-organized paragraphs, and use consistent
+terminology and notation throughout. Clear and concise writing is valued;
+extra length does not imply better work.
 
 \ifmilestone
-\subsection*{Milestone Requirements}
-Each team should submit one milestone report as a PDF generated using this template. The maximum
-is \textbf{two pages of written content}; figures and references are excluded.
-Significantly exceeding the written-content limit may be penalized.
+\subsection*{Intermediate Report Requirements}
+Maximum length: \textbf{two pages of written content}; figures and references
+are excluded. Significantly exceeding this limit may be penalized. All
+sections shown for the intermediate report are required; qualitative examples
+are optional.
 
-Include the project title, all team members' names and university email
-addresses, abstract, related work, approach, experiments (data, evaluation,
-experimental details, and results), future work, and references. Optional key
-information covers cross-listing with another course, external mentors, and
-external collaborators. Introduction, analysis, conclusion, and team
-contributions are not milestone requirements. Qualitative examples are optional.
+The intermediate report should demonstrate meaningful progress, give you practice in
+technical writing, and let you get early feedback. It is an early version of
+several final-report sections, so strong work now will help with the final
+report.
 
-The milestone should demonstrate meaningful progress, provide practice in
-technical writing, and enable early feedback. It is a preliminary version of
-several final-report sections, so strong work now will help with the final paper.
-
-\subsection*{Milestone Grading and Feedback}
+\subsection*{Intermediate Report Grading and Feedback}
 \begin{itemize}
 \item \textbf{Progress:} As a rough guideline, complete approximately
 40\% of your planned work. What counts as good progress depends on whether you
@@ -592,20 +557,16 @@ technical terms so that a fellow student can follow the report.
 \end{itemize}
 \else
 \subsection*{Final Report Requirements}
-Each team submits one final report of \textbf{8--10 pages}, excluding references
-and optional appendices. The abstract must be \textbf{under 300 words}.
-Include the title, all team members' names and university email addresses,
-abstract, introduction, related work, conclusion, and references. Include
-1--2 sentences describing each of the three team members' contributions.
+Length: \textbf{8--10 pages}, excluding references and optional appendices.
+The abstract, introduction, related work, conclusion, team contributions, and
+references are required. You may adapt, merge, or reorder the other sections
+to suit your project, as long as the report covers the methods and baselines,
+data and tasks, evaluation, experimental details, results, and qualitative
+analysis described in the section prompts. A final report should go beyond
+raw metrics.
 
-You may adapt, combine, or reorder the remaining sections to suit your project.
-Cover the methods and baselines, data and tasks, evaluation,
-experimental details, results, and qualitative analysis described in the
-section prompts. A final report should go beyond raw metrics.
-
-An optional appendix belongs in the same PDF and is excluded from the page
-limit. Graders are not required to read it, so keep the evidence essential to
-your conclusions in the main report.
+An optional appendix goes in the same PDF and does not count toward the page
+limit. Keep the evidence your conclusions depend on in the main report.
 
 \subsection*{Final Report Grading}
 Grading is holistic and considers originality, experimental design,
@@ -635,7 +596,7 @@ technical ideas, and what each section contains. Revisit papers you have already
 easy or difficult to understand, and adopt effective writing practices. Ask a
 friend to read your draft for clarity, even if they do not know the topic.
 
-The supplied final-report instructions recommend these resources:
+Recommended resources:
 \begin{itemize}
 \item Jason Eisner,
 \href{https://www.cs.jhu.edu/~jason/advice/write-the-paper-first.html}{Write the Paper First}.
@@ -644,12 +605,10 @@ The supplied final-report instructions recommend these resources:
 \end{itemize}
 
 \subsection*{Source Acknowledgment}
-Consolidated from the course's final-report and milestone instructions and its
-report templates. The supplied course instructions are based on Stanford
-CS224N's \href{https://web.stanford.edu/class/cs224n/project/CS224N_Final_Project_Report_Instructions_2025.pdf}{2025 final report instructions}
-and \href{https://web.stanford.edu/class/cs224n/project_w25/CS224N_Final_Project_Milestone_Instructions__Winter_2025_.pdf}{Winter 2025 milestone instructions}.
-The embedded layout is adapted from the supplied NeurIPS 2019 course style.
-The course requirements reproduced here govern this assignment.
+These instructions are adapted from Stanford CS224N's
+\href{https://web.stanford.edu/class/cs224n/project/CS224N_Final_Project_Report_Instructions_2025.pdf}{2025 final report instructions}
+and \href{https://web.stanford.edu/class/cs224n/project_w25/CS224N_Final_Project_Milestone_Instructions__Winter_2025_.pdf}{Winter 2025 milestone instructions};
+the layout is adapted from the NeurIPS 2019 style file.
 \endgroup
 \fi
 
@@ -657,9 +616,9 @@ The course requirements reproduced here govern this assignment.
 % Copy the relevant environments into your report and replace the example data.
 \ifshowguidance
 \clearpage
-\section*{Formatting Examples --- Remove from the Submitted Report}
-These examples test tables, vector graphics, equations, citations, and
-cross-references. All values are fictional and illustrate formatting only.
+\section*{Formatting Examples}
+These examples show how to format tables, vector graphics, equations,
+citations, and cross-references. All values are fictional.
 This page disappears with \texttt{\string\showguidancefalse}.
 
 \subsection*{A Results Table}
