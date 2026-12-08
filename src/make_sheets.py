@@ -46,6 +46,7 @@ def main():
     ap.add_argument("--repo", default=".")
     ap.add_argument("--out", default="human_eval")    
     ap.add_argument("--only")
+    ap.add_argument("--force", action="store_true", help="overwrite existing sheets and keys")
     a = ap.parse_args()
     # repo, here = Path(a.repo), Path(__file__).resolve().parent
     repo = Path(a.repo)
@@ -71,9 +72,13 @@ def main():
             if test[i]["doc_id"] not in used_docs or d == "literary":
                 segments.append(i); used_docs.add(test[i]["doc_id"]); k -= 1
     sentences = {i: n_sent(test[i]["src"]) for i in segments}
-    (here / "selection.json").write_text(json.dumps(
+    sel_path = here / "selection.json"
+    text = json.dumps(
         {"seed": SEED, "segments": segments, "calibration": CALIBRATION, "calibration_system": CALIBRATION_SYSTEM,
-         "sentences": sentences, "total_sentences": sum(sentences.values())}, indent=2) + "\n", encoding="utf-8")
+         "sentences": sentences, "total_sentences": sum(sentences.values())}, indent=2) + "\n"
+    if sel_path.exists() and sel_path.read_text(encoding="utf-8") != text and not a.force:
+        raise SystemExit("selection.json would change, but sheets were built from it. Use --force.")
+    sel_path.write_text(text, encoding="utf-8")
 
     wmt = {}
     for r in rd(repo / "data/eval/wmt25.en-et.systems.jsonl"):
@@ -82,6 +87,10 @@ def main():
 
     for name, model in ANNOTATORS.items():
         if (a.only and name != a.only) or model is None:
+            continue
+        sheet = here / "sheets" / f"esa_{name}.xlsx"
+        if sheet.exists() and not a.force:
+            print(f"{name}: {sheet.name} exists, skipped (--force to overwrite)")
             continue
         systems = {model: {r["id"]: r["hyp"] for r in rd(repo / f"outputs/wmt25/{model}.jsonl")},
                    f"{model}.all15k": {r["id"]: r["hyp"] for r in rd(repo / f"outputs/wmt25/{model}.all15k.jsonl")}}
